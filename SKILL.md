@@ -4,12 +4,12 @@ description: >-
   Build a free Customer Service Management (CSM) module on Semantius. Use for
   requests to build a CSM, customer support, help desk or support ticketing
   system, in any wording. Typical entities: Case, Contact, Customer Account,
-  Case Message, Reply Template, Support Team, Support Team Member, Knowledge
-  Article, Knowledge Category, Assignment Rule, Case Tag, Satisfaction Rating,
-  Support Email Address, Case SLA, SLA Policy, SLA Target, Business Hours,
-  Holiday, Product. Agent-first system of record: entities, relationships,
-  roles, permissions, rules and business logic, from a data model driven by
-  metadata.
+  Support Agent, Case Message, Reply Template, Knowledge Article, Knowledge
+  Category, Support Team, Support Team Member, Case SLA, SLA Policy, SLA
+  Target, Business Hours, Holiday, Satisfaction Rating, Case Tag, Product,
+  Phone Call, Escalation. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # CSM Playbook
@@ -29,37 +29,37 @@ against the user's instance.
 
 **Core:**
 
-- Case handling. Entities: Case, Contact, Customer Account. Enums: Case
-  Category, Case Channel, Case Priority, Case Type, Resolution Code.
+- Case handling. Entities: Case, Contact, Customer Account, Support Agent.
+  Enums: Case Category, Case Channel, Case Priority, Case Type, Resolution
+  Code.
 - Customer conversations. Entities: Case Message.
 - Reply templates. Entities: Reply Template. Enums: Template Folder.
-- Support teams. Entities: Support Team, Support Team Member.
+- Knowledge base. Entities: Knowledge Article, Knowledge Category.
 
 **Common:**
 
-- Knowledge base. Entities: Knowledge Article, Knowledge Category.
-- Automatic case assignment. Entities: Assignment Rule, Support Team.
-- Case tags. Entities: Case Tag.
-- Satisfaction ratings. Entities: Satisfaction Rating. Enums: Rating Reason.
-- Several support email addresses. Entities: Support Email Address, Support
-  Team.
+- Support teams. Entities: Support Team, Support Team Member, Support Agent.
 - Service level targets. Entities: Case SLA, SLA Policy, SLA Target,
   Business Hours, Holiday. Enums: Case Priority.
+- Satisfaction ratings. Entities: Satisfaction Rating. Enums: Rating Reason.
+- Case tags. Entities: Case Tag.
 - Products on cases. Entities: Product.
+- Phone support. Entities: Phone Call.
+- Customer portal. Entities: Portal Access, Contact.
+- Case escalations. Entities: Escalation. Enums: Escalation Reason.
 
 **Also available:**
 
-- Customer portal. Entities: Portal Access, Contact.
-- Request forms. Entities: Request Form Answer, Request Form Question,
-  Request Type.
-- Phone calls. Entities: Phone Call.
-- Case escalations. Entities: Escalation. Enums: Escalation Reason.
-- Agent profiles. Entities: Support Agent.
+- Known issues. Entities: Known Issue.
+- Automatic case routing. Entities: Routing Rule, Support Team, Support Team
+  Member.
 - Article feedback. Entities: Article Feedback, Knowledge Article.
-- AI assistant for customers. Entities: Case Message, Chat Conversation,
-  Knowledge Article.
-- Side conversations. Entities: Side Conversation, Side Conversation
-  Message.
+- Side conversations with other people. Entities: Side Conversation, Side
+  Conversation Message.
+- Installed products. Entities: Customer Product, Customer Account, Product.
+- Refunds and credits. Entities: Credit Request. Enums: Credit Reason.
+- Support plans and contracts. Entities: Support Contract, Support Plan,
+  Customer Account, SLA Policy, SLA Target.
 
 **Automations and requirements (not part of the build):**
 
@@ -73,31 +73,33 @@ during the build. Step 5 writes them down for the user.
 - Case handling: integration, take in customers and contacts from the CRM,
   and create cases from the support mailbox and web form.
 - Customer conversations: integration, receive and send the messages
-  through the company's support mailbox and its other channels, such as
-  texting and social media.
-- Automatic case assignment: automation, when a case is created, set its
-  team and agent from the first matching rule.
+  through the company's support mailbox and its other message channels, such
+  as texting and social media.
+- Service level targets: automation, when a case is opened, answered,
+  paused or resolved, set and update its due times.
 - Satisfaction ratings: automation, when a case is closed, send the
   customer the rating request. When the customer answers, store the rating
   with the case.
-- Several support email addresses: integration, receive from and send
-  through each of the support mailboxes.
-- Service level targets: automation, when a case is opened, answered,
-  paused or resolved, set and update its due times.
 - Products on cases: integration, keep the product list in sync with the
   system that owns it.
+- Phone support: integration, take in calls and recordings from the phone
+  system.
 - Customer portal: requirement, a customer portal website, where customers
   sign in and see their cases.
-- Request forms: integration, take in the answers from the form on the
-  website or portal.
-- Phone calls: integration, take in calls and recordings from the phone
-  system.
+- Known issues: integration, send the issue to the engineering tracker and
+  bring its status back.
+- Automatic case routing: automation, when a case is created, set its team
+  and agent from the first matching rule.
 - Article feedback: integration, take in the votes and remarks readers
   leave on the help site.
-- AI assistant for customers: requirement, a chatbot that answers
-  customers and hands the chat to an agent.
-- Side conversations: integration, send the question by email or team chat
-  and bring the answer back.
+- Side conversations with other people: integration, send the question by
+  email or team chat and bring the answer back.
+- Installed products: integration, take over what was sold or installed
+  from the order system.
+- Refunds and credits: integration, send approved refunds and credits to
+  the billing system and bring back when they were paid.
+- Support plans and contracts: integration, take over sold and renewed
+  support contracts from the sales or billing system.
 
 **On request:**
 
@@ -106,70 +108,70 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Defects passed to engineering. Entities: Engineering Issue.
-- Linked cases. Entities: Case Link.
-- Known issues. Entities: Known Issue.
-- Orders on cases. Entities: Customer Order, Customer Order Item.
-- Case templates. Entities: Case Template.
-- Products customers own. Entities: Customer Account, Customer Product,
+- Feature requests. Entities: Feature Request, Feature Request Vote,
   Product.
-- Article versions. Entities: Article Version, Knowledge Article.
-- Quality reviews of cases. Entities: Quality Review, Quality Review
-  Score, Quality Scorecard, Scorecard Question.
-- Related customers. Entities: Customer Relationship.
-- Account service team. Entities: Account Team Member, Customer Account.
-- Announcements to customers. Entities: Customer Announcement.
-- Article reviews. Entities: Article Review, Knowledge Article.
-- Articles for selected customers. Entities: Article Audience, Knowledge
-  Article.
-- Articles used on cases. Entities: Case Article, Knowledge Article.
-- Callback requests. Entities: Callback Request.
-- Case checklists. Entities: Case Checklist Step, Checklist Template,
-  Checklist Template Step.
-- Chatbot topics. Entities: Case Message, Chat Conversation, Chatbot
-  Session, Chatbot Topic.
-- Contact permissions. Entities: Contact, Contact Permission.
-- Customer feature requests. Entities: Feature Request, Feature Request
-  Vote, Product.
+- Case quality reviews. Entities: Quality Review, Quality Review Score,
+  Quality Scorecard, Scorecard Question.
+- Privacy requests. Entities: Privacy Request.
+- Orders on cases. Entities: Customer Order, Customer Order Item.
+- Case checklists. Entities: Case Step, Checklist Template, Checklist
+  Template Step.
+- Chatbot answers. Entities: Chat Conversation, Chat Message, Chatbot
+  Session, Knowledge Article.
+- Request forms. Entities: Request Form Answer, Request Form Question,
+  Request Type.
+- Returns and exchanges. Entities: Customer Order, Customer Order Item,
+  Product, Return Item, Return Request.
+- Time spent on cases. Entities: Case Time Entry.
+- Assigned people per customer. Entities: Account Team Member, Customer
+  Account, Support Agent.
 - Customer sites. Entities: Customer Site.
+- Contact consents. Entities: Contact Consent.
+- Engineering issues. Entities: Engineering Issue.
+- Linked cases. Entities: Case Link.
+- Several people on one case. Entities: Case Team Member.
+- Article reviews. Entities: Article Review, Knowledge Article.
+- Formal complaints. Entities: Complaint, Corrective Action.
+- Service outage updates. Entities: Affected Customer, Outage Update,
+  Service Outage.
+- Case participants. Entities: Case Participant, Contact.
+- Case approvals. Entities: Case Approval.
 - Customer surveys. Entities: Survey, Survey Answer, Survey Question,
   Survey Response.
-- Refunds and credits. Entities: Refund Request.
-- Service outage updates. Entities: Outage Update, Service Outage.
-- Several contacts on one case. Entities: Case Participant, Contact.
-- Skill-based assignment. Entities: Agent Skill, Support Skill.
-- Support appointments. Entities: Appointment.
+- Skill-based assignment. Entities: Agent Skill, Support Agent, Support
+  Skill.
 - Support for several brands. Entities: Brand.
-- Support plans and contracts. Entities: Customer Account, SLA Policy, SLA
-  Target, Support Contract, Support Plan.
-- Time spent on cases. Entities: Case Time Entry.
-- Case approvals. Entities: Case Approval.
-- Formal complaints. Entities: Corrective Action, Customer Complaint.
-- Returns and exchanges. Entities: Customer Order, Product, Return Item,
-  Return Request.
-- Support entitlements. Entities: Support Entitlement.
-- Case teams. Entities: Case Team Member.
-- Contacts at several customers. Entities: Account Contact Role, Contact,
-  Customer Account.
-- Service catalog requests. Entities: Request Type, Service Request.
+- Articles used on cases. Entities: Case Article, Knowledge Article.
+- Callback requests. Entities: Callback Request.
+- Support entitlements. Entities: Entitlement.
 - Article translations. Entities: Article Translation, Knowledge Article.
-- Customer community. Entities: Community Category, Community Reply,
-  Community Topic.
-- Customers affected by outages. Entities: Affected Customer, Customer
-  Account, Service Outage.
-- Named support contacts. Entities: Named Support Contact, Support
-  Contract.
-- Privacy requests. Entities: Privacy Request.
-- Products covered by contracts. Entities: Covered Product, Product,
+- Contacts at several companies. Entities: Contact, Customer Account,
+  Customer Contact Role.
+- Warranty tracking. Entities: Customer Product, Product, Warranty.
+- Announcements to customers. Entities: Customer Announcement.
+- Articles for selected customers. Entities: Article Audience, Knowledge
+  Article.
+- Case templates. Entities: Case Template.
+- Related customers. Entities: Customer Relationship.
+- Service catalog requests. Entities: Catalog Item, Service Request.
+- Support appointments. Entities: Appointment.
+- Products covered by contracts. Entities: Product, Service Contract Line,
   Support Contract.
-- Standard warranty terms. Entities: Customer Product, Product, Warranty,
-  Warranty Term.
-- Status of each service. Entities: Customer-Facing Service, Service
-  Outage.
 - Warranty claims. Entities: Customer Product, Product, Warranty, Warranty
   Claim.
-- Warranty coverage. Entities: Customer Product, Product, Warranty.
+- Customer community. Entities: Community Category, Community Reply,
+  Community Topic.
+- Named support contacts. Entities: Named Support Contact, Support
+  Contract.
 - Product safety reports. Entities: Product, Product Safety Report.
+- Article versions. Entities: Article Version, Knowledge Article.
+- Chatbot topics. Entities: Chat Conversation, Chat Message, Chatbot
+  Session, Chatbot Topic.
+- Service status. Entities: Customer-Facing Service, Outage Update,
+  Service Outage.
+- Support email addresses. Entities: Support Email Address, Support Team.
+- Warranty terms. Entities: Customer Product, Product, Warranty, Warranty
+  Term.
 
 **Related domains:**
 
@@ -178,7 +180,7 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Customer Relationship Management (Brand, Contact, Contact Permission,
+- Customer Relationship Management (Brand, Contact, Contact Consent,
   Customer Account, Customer Order, Customer Relationship, Customer Site,
   Product)
 - Field Service Management (Contact, Customer Account, Customer Product,
@@ -192,22 +194,19 @@ to it.
   Customer Order Item, Product)
 - Workforce Management
 - IT Service Management (Engineering Issue)
-- Marketing (Brand, Contact, Contact Permission)
+- Marketing (Brand, Contact, Contact Consent)
 
 Similar products: Freshdesk, HubSpot Service Hub, Salesforce Service Cloud,
 Zendesk, Zoho Desk, Intercom, ServiceNow Customer Service Management.
 
 **Notes (modeling facts the build applies):**
 
-- Case records the kind of privacy request, when the person's identity was
-  verified and when the answer is due (privacy law).
-- Contact records when and how the person agreed to automated calls and
-  texts, and when, how and for which messages they withdrew it (automated
-  calls and texts law).
-- Case records whether a hazard or injury was reported, when the company
-  learned of it and when the agency was informed (product safety law).
-- Case records the investigation of a complaint or the reason none was made
-  (medical device law).
+- Contact records when and how consent to automated calls and texts was
+  given and withdrawn (telephone consumer protection law).
+- Case records whether a product hazard or injury was reported and when
+  (consumer product safety law).
+- Case records the identity check, due date and answer date of a privacy
+  request (consumer privacy law).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -281,35 +280,35 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Defects passed to engineering, Linked cases, Known issues, Orders on
-   cases, Case templates and 42 more. Just ask if you want to see the full
+   Feature requests, Case quality reviews, Privacy requests, Orders on
+   cases, Case checklists and 40 more. Just ask if you want to see the full
    list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Knowledge base, Automatic case
-   assignment, Case tags, Satisfaction ratings, Several support email
-   addresses, Service level targets, Products on cases), and apply any
-   feature choices already named in the request. Also available features
-   (Customer portal, Request forms, Phone calls, Case escalations, Agent
-   profiles, Article feedback, AI assistant for customers, Side
-   conversations) are included only when the request or questionnaire
-   chooses them.
+   core features and the common features (Support teams, Service level
+   targets, Satisfaction ratings, Case tags, Products on cases, Phone
+   support, Case escalations), and apply any feature choices already named
+   in the request. Leave out Customer portal unless the user asks for it: it
+   does nothing without an additional tool. Also available features (Known
+   issues, Automatic case routing, Article feedback, Side conversations with
+   other people, Installed products, Refunds and credits, Support plans and
+   contracts) are included only when the request or questionnaire chooses
+   them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. Offer a feature that needs an additional tool
-   together with it: "Customer portal, requires a customer portal website,
-   where customers sign in and see their cases", "AI assistant for
-   customers, requires a chatbot that answers customers and hands the chat
-   to an agent". With one feature in a list, ask in the singular. An
-   included feature brings all its entities and enums. A feature that is not
-   included brings none of them. An entity that an included feature also has
-   is still built.
+   Customer portal is asked about with the also available features, not with
+   the common ones. List the common features with the entities each holds,
+   say "We recommend including all of these" and ask whether the user wants
+   them all. The reply is "all", "none" or the features the user wants.
+   After the answer, list the also available features the same way, without
+   a recommendation, and ask "Do you want any of these too?" The reply is
+   "none", "all" or the features the user wants. Offer a feature that needs
+   an additional tool together with it: "Customer portal, requires a
+   customer portal website, where customers sign in and see their cases".
+   With one feature in a list, ask in the singular. An included feature
+   brings all its entities and enums. A feature that is not included brings
+   none of them. An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.

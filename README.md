@@ -2,7 +2,7 @@
 
 Free Customer Service Management (CSM) playbook skill: give it to Meta Muse,
 Grok Bot or Claude Code and your agent builds it for you: Case, Contact,
-Customer Account, Case Message, and more.
+Customer Account, Support Agent, and more.
 
 Capture every customer issue, triage it across channels, and resolve it fast
 against the support level the customer is owed. Your agent builds it as a
@@ -15,20 +15,20 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Customer Service Management module. The common setup includes Case
-handling, Customer conversations, Reply templates, Support teams, Knowledge
-base, Automatic case assignment, Case tags, Satisfaction ratings, Several
-support email addresses, Service level targets, Products on cases.
+handling, Customer conversations, Reply templates, Knowledge base, Support
+teams, Service level targets, Satisfaction ratings, Case tags, Products on
+cases, Phone support, Case escalations.
 
-Common setup entities: Case, Contact, Customer Account, Case Message, Reply
-Template, Support Team, Support Team Member, Knowledge Article, Knowledge
-Category, Assignment Rule, Case Tag, Satisfaction Rating, Support Email
-Address, Case SLA, SLA Policy, SLA Target, Business Hours, Holiday, Product.
+Common setup entities: Case, Contact, Customer Account, Support Agent, Case
+Message, Reply Template, Knowledge Article, Knowledge Category, Support
+Team, Support Team Member, Case SLA, SLA Policy, SLA Target, Business Hours,
+Holiday, Satisfaction Rating, Case Tag, Product, Phone Call, Escalation.
 
 Also available in the questionnaire: Customer portal, requires a customer
-portal website, where customers sign in and see their cases; Request forms;
-Phone calls; Case escalations; Agent profiles; Article feedback; AI
-assistant for customers, requires a chatbot that answers customers and hands
-the chat to an agent; Side conversations.
+portal website, where customers sign in and see their cases; Known issues;
+Automatic case routing; Article feedback; Side conversations with other
+people; Installed products; Refunds and credits; Support plans and
+contracts.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
