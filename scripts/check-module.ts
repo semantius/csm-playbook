@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Customer Service Management";
 const MODULE_SLUG = "csm";
-const KEY_ENTITIES: string[] = ["Case","Case Category","Contact","Case Message","Reply Template","Support Team","Support Team Member","Knowledge Article","Knowledge Category","Assignment Rule","Tag","Customer Account","Satisfaction Rating","Case SLA","SLA Policy","SLA Target","Request Type","Business Hours","Holiday","Product","Phone Call","Case Article","Escalation","Problem","Side Conversation","Side Conversation Message","Refund Request","Return Item","Return Request"];
+const KEY_ENTITIES: string[] = ["Case","Contact","Customer Account","Case Message","Reply Template","Support Team","Support Team Member","Knowledge Article","Knowledge Category","Assignment Rule","Case Tag","Satisfaction Rating","Support Email Address","Case SLA","SLA Policy","SLA Target","Business Hours","Holiday","Product","Portal Access","Request Form Answer","Request Form Question","Request Type","Phone Call","Escalation","Support Agent","Article Feedback","Chat Conversation","Side Conversation","Side Conversation Message"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
