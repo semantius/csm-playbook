@@ -1,8 +1,8 @@
 # CSM Playbook
 
 Free Customer Service Management (CSM) playbook skill: give it to Meta Muse,
-Grok Bot or Claude Code and your agent builds it for you: Case, Contact,
-Customer Account, Support Agent, and more.
+Grok Bot or Claude Code and your agent builds it for you: Cases, Contacts,
+Response Templates, Support Teams, and more.
 
 Capture every customer issue, triage it across channels, and resolve it fast
 against the support level the customer is owed. Your agent builds it as a
@@ -15,20 +15,18 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Customer Service Management module. The common setup includes Case
-handling, Customer conversations, Reply templates, Knowledge base, Support
-teams, Service level targets, Satisfaction ratings, Case tags, Products on
-cases, Phone support, Case escalations.
+management, Response templates, Support teams, Knowledge base, Case
+messages, Service level agreements, Products, Satisfaction ratings, Customer
+accounts, Case tags, Routing rules, Business hours.
 
-Common setup entities: Case, Contact, Customer Account, Support Agent, Case
-Message, Reply Template, Knowledge Article, Knowledge Category, Support
-Team, Support Team Member, Case SLA, SLA Policy, SLA Target, Business Hours,
-Holiday, Satisfaction Rating, Case Tag, Product, Phone Call, Escalation.
+Common setup entities: Cases, Contacts, Response Templates, Support Teams,
+Support Team Members, Knowledge Articles, Knowledge Categories, Case
+Messages, Case Milestones, SLA Policies, SLA Targets, Products, Satisfaction
+Ratings, Customers, Tags, Case Tags, Routing Rules, Business Hours,
+Holidays.
 
-Also available in the questionnaire: Customer portal, requires a customer
-portal website, where customers sign in and see their cases; Known issues;
-Automatic case routing; Article feedback; Side conversations with other
-people; Installed products; Refunds and credits; Support plans and
-contracts.
+Also available in the questionnaire: Calls, Escalations, Problems, Article
+feedback, Refund requests, Case participants.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
