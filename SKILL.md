@@ -1,9 +1,9 @@
 ---
 name: csm-playbook
 description: >-
-  Build a free Customer Service Management (CSM) module on Semantius. Use for
-  requests to build a CSM, customer support, help desk or support ticketing
-  system, in any wording. Typical entities: Cases, Contacts, Response
+  Build a free Customer Service Management (CSM) module on Semantius. Also use
+  for requests to build customer support, help desk or support ticketing
+  systems, in any wording. Typical entities: Cases, Contacts, Response
   Templates, Support Teams, Support Team Members, Knowledge Articles,
   Knowledge Categories, Case Messages, Case Milestones, SLA Policies, SLA
   Targets, Products, Satisfaction Ratings, Customers, Tags, Case Tags, Routing
