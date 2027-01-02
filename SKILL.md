@@ -29,38 +29,58 @@ against the user's instance.
 
 **Core:**
 
-- Case management. Entities: Cases, Contacts. Enums: Case Category, Case
-  Channel, Case Priority, Case Type, Resolution Code.
-- Response templates. Entities: Response Templates. Enums: Template
-  Category.
-- Support teams. Entities: Support Teams, Cases, Support Team Members.
-- Knowledge base. Entities: Knowledge Articles, Knowledge Categories.
+- Case management. Record each customer question or issue as a case with its
+  owner, priority and status, and follow it until it is resolved. Entities:
+  Cases, Contacts. Enums: Case Category, Case Channel, Case Priority, Case
+  Type, Resolution Code.
+- Response templates. Keep prepared replies that agents insert and adapt.
+  Entities: Response Templates. Enums: Template Category.
+- Support teams. Group agents into teams that each have a queue of cases.
+  Entities: Support Teams, Cases, Support Team Members.
+- Knowledge base. Write articles that answer common questions for agents and
+  customers. Entities: Knowledge Articles, Knowledge Categories.
 
 **Common:**
 
-- Case messages. Entities: Case Messages, Cases, Contacts.
-- Service level agreements. Entities: Case Milestones, SLA Policies, SLA
-  Targets, Cases. Enums: Case Priority.
-- Products. Entities: Products, Cases.
-- Satisfaction ratings. Entities: Satisfaction Ratings, Cases, Contacts.
-  Enums: Rating Reason.
-- Customer accounts. Entities: Customers, Cases, Contacts.
-- Case tags. Entities: Tags, Case Tags, Cases.
-- Routing rules. Entities: Routing Rules, Cases, Support Team Members,
+- Case messages. Keep every email, chat and text exchanged with the customer
+  on the case, in order. Entities: Case Messages, Cases, Contacts.
+- Service level agreements. Promise first reply and resolution times by
+  priority and see for each case whether they were met. Entities: Case
+  Milestones, SLA Policies, SLA Targets, Cases. Enums: Case Priority.
+- Products. Record which product or service a case is about. Entities:
+  Products, Cases.
+- Satisfaction ratings. Ask the customer for a rating and a comment after a
+  case and keep the answer on the case. Entities: Satisfaction Ratings, Cases,
+  Contacts. Enums: Rating Reason.
+- Customer accounts. Keep the companies your contacts belong to and see all
+  cases of one company. Entities: Customers, Cases, Contacts.
+- Case tags. Mark cases with free keywords to find and count them. Entities:
+  Tags, Case Tags, Cases.
+- Routing rules. Set which team or agent gets a case, based on its category,
+  channel or customer. Entities: Routing Rules, Cases, Support Team Members,
   Support Teams. Enums: Case Category, Case Channel.
-- Business hours. Entities: Business Hours, Holidays, Case Milestones,
-  Cases.
+- Business hours. Keep the working hours and holidays of support, so due
+  times count only working time. Entities: Business Hours, Holidays, Case
+  Milestones, Cases.
 
 **Also available:**
 
-- Calls. Entities: Calls, Cases, Contacts. Enums: Call Outcome.
-- Escalations. Entities: Escalations, Cases, Support Teams. Enums:
+- Calls. Log each customer phone call with its direction, length, outcome
+  and recording consent. Entities: Calls, Cases, Contacts. Enums: Call
+  Outcome.
+- Escalations. Hand a hard or urgent case to a higher level, with reason,
+  new owner and outcome. Entities: Escalations, Cases, Support Teams. Enums:
   Escalation Reason.
-- Problems. Entities: Problems, Cases, Products. Enums: Root Cause.
-- Article feedback. Entities: Article Feedback, Knowledge Articles.
-- Refund requests. Entities: Refund Requests, Cases. Enums: Refund Reason.
-- Case participants. Entities: Case Participants, Cases, Contacts. Enums:
-  Participant Role.
+- Problems. Link all cases with the same cause to one issue and follow its
+  workaround and fix. Entities: Problems, Cases, Products. Enums: Root Cause.
+- Article feedback. Collect whether readers found an article helpful and
+  what was missing. Entities: Article Feedback, Knowledge Articles.
+- Refund requests. Ask for a refund or goodwill credit on a case, have it
+  approved, and pass it to accounting. Entities: Refund Requests, Cases.
+  Enums: Refund Reason.
+- Case participants. Add further people to a case, each with a role such as
+  technical contact or approver. Entities: Case Participants, Cases, Contacts.
+  Enums: Participant Role.
 
 **On request:**
 
@@ -285,15 +305,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
